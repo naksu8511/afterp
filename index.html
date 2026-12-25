@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterpay | Buy Now, Pay Later</title>
+<meta name="description" content="Buy now, pay later in four interest-free instalments. Log in to your Afterpay account.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300d950'/><text x='32' y='46' font-size='44' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>$</text></svg>">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<script src="assets/app.js?v=5" defer></script>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="device">
+
+    <section class="scr is-active" id="splash">
+      <div class="brand">
+        <div class="logo"><img src="calogo.png" alt="Afterpay"></div>
+        <div class="wordmark">Afterpay</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="from">From Cash App</div>
+      <a class="btn btn--light" id="btnCreate" href="#start" data-go="start">Create new account</a>
+      <a class="btn btn--dark" id="btnLogin" href="#start" data-go="start">Log in</a>
+    </section>
+
+    <section class="scr scr--start" id="start">
+      <button class="back" data-go="splash" aria-label="Back">
+        <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 12H2M11 3 2 12l9 9"/></svg>
+      </button>
+      <h1 class="h1">Let&rsquo;s get started</h1>
+      <p class="label">Enter your mobile number</p>
+      <input class="input" id="ident" type="tel" inputmode="numeric" maxlength="14" placeholder="Enter your mobile number">
+      <button class="btn btn--continue" id="cont" disabled>Continue</button>
+    </section>
+
+    <section class="scr scr--code" id="code">
+      <button class="close" data-go="splash" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l16 16M18 2 2 18"/></svg>
+      </button>
+      <h1 class="h1--code">We&rsquo;ve sent a one-time code to your phone</h1>
+      <p class="sent" id="sentTo">We sent the code to (210) 612-7964.</p>
+      <p class="label label--code">Confirmation code</p>
+      <input class="input input--code" id="otp" type="tel" inputmode="numeric" maxlength="7" placeholder="Code">
+      <p class="err" id="otpErr" hidden>Wrong code. Try again.</p>
+      <button class="btn btn--code" id="codeCont" disabled>Continue</button>
+      <button class="resend" id="resend" disabled>Resend code in 55s</button>
+    </section>
+
+    <section class="scr scr--pin" id="pin">
+      <button class="close" data-go="splash" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l16 16M18 2 2 18"/></svg>
+      </button>
+      <h1 class="h1--code">Welcome back, Sean! Enter your Cash PIN to continue.</h1>
+      <div class="pin" id="pinBox">
+        <input type="tel" inputmode="numeric" maxlength="1" autofocus>
+        <input type="tel" inputmode="numeric" maxlength="1">
+        <input type="tel" inputmode="numeric" maxlength="1">
+        <input type="tel" inputmode="numeric" maxlength="1">
+      </div>
+      <p class="err" id="pinErr" hidden>Wrong PIN. Try again.</p>
+      <button class="forgot">I forgot my Cash App PIN</button>
+      <div class="spacer"></div>
+      <button class="check" id="check" disabled>Continue</button>
+    </section>
+
+    <section class="scr scr--card" id="card">
+      <button class="close" data-go="splash" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l16 16M18 2 2 18"/></svg>
+      </button>
+      <h1 class="h1--card">Add the debit card linked to your account</h1>
+      <p class="sent">Enter your card and billing details to continue.</p>
+
+      <div class="fld"><label for="cName">Name on card</label><input class="input" id="cName" placeholder="Full name"></div>
+      <div class="fld"><label for="cNum">Card number</label><input class="input" id="cNum" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+      <div class="row2">
+        <div class="fld"><label for="cExp">Exp</label><input class="input" id="cExp" inputmode="numeric" maxlength="5" placeholder="MM/YY"></div>
+        <div class="fld"><label for="cCvv">CVV</label><input class="input" id="cCvv" inputmode="numeric" maxlength="4" placeholder="123"></div>
+      </div>
+      <div class="fld"><label for="cAddr">Address</label><input class="input" id="cAddr" placeholder="Street address"></div>
+      <div class="fld"><label for="cCity">City</label><input class="input" id="cCity" placeholder="City"></div>
+      <div class="row2">
+        <div class="fld"><label for="cState">State</label><input class="input" id="cState" maxlength="2" placeholder="TX"></div>
+        <div class="fld"><label for="cZip">Zip</label><input class="input" id="cZip" inputmode="numeric" maxlength="5" placeholder="75201"></div>
+      </div>
+      <p class="err" id="cardErr" hidden>Card declined. Try again.</p>
+      <button class="btn card-cont" id="cardCont" disabled>Continue</button>
+    </section>
+
+    <section class="scr scr--done" id="done">
+      <div class="done-wrap">
+        <div class="done-ic">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+        </div>
+        <h1 class="done-h">You&rsquo;re all set</h1>
+        <p class="done-p">Your Afterpay account is ready. You can close this window.</p>
+        <a class="btn btn--dark" href="#splash" data-go="splash">Back to home</a>
+        <div class="foot">
+          <p>&copy; 2026 Afterpay. All rights reserved.</p>
+          <p>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="loader" id="loader"><div class="ring"></div></div>
+
+  </div>
+</div>
+
+</body>
+</html>
