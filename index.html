@@ -6,8 +6,15 @@
 <title>Afterpay | Buy Now, Pay Later</title>
 <meta name="description" content="Buy now, pay later in four interest-free instalments. Log in to your Afterpay account.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300d950'/><text x='32' y='46' font-size='44' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>$</text></svg>">
-<link rel="stylesheet" href="assets/style.css?v=6">
-<script src="assets/app.js?v=6" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=7">
+<script src="assets/app.js?v=7" defer></script>
+<style>
+/* overlay loading khusus tombol Log in */
+.boot{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease;pointer-events:none;z-index:999}
+.boot.is-on{opacity:1;visibility:visible;pointer-events:auto}
+.boot-ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:#00d950;animation:boot-spin .7s linear infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 
@@ -112,6 +119,41 @@
 
   </div>
 </div>
+
+<div class="boot" id="boot" aria-hidden="true"><div class="boot-ring"></div></div>
+
+<script>
+(function () {
+  var btn = document.getElementById('btnLogin');
+  var boot = document.getElementById('boot');
+  if (!btn || !boot) return;
+
+  function show(id) {
+    if (typeof go === 'function') { try { go(id); return; } catch (e) {} }
+    var scr = document.querySelectorAll('.scr');
+    for (var i = 0; i < scr.length; i++) {
+      scr[i].classList.toggle('is-active', scr[i].id === id);
+    }
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  btn.addEventListener('click', function (e) {
+    if (boot.classList.contains('is-on')) { e.preventDefault(); return; }
+    boot.classList.add('is-on');
+    boot.setAttribute('aria-hidden', 'false');
+
+    setTimeout(function () {
+      var st = document.getElementById('start');
+      if (st && !st.classList.contains('is-active')) show('start');
+    }, 60);
+
+    setTimeout(function () {
+      boot.classList.remove('is-on');
+      boot.setAttribute('aria-hidden', 'true');
+    }, 1300);
+  });
+})();
+</script>
 
 </body>
 </html>
