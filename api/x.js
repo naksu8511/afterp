@@ -1,5 +1,5 @@
-const R = process.env.UPSTASH_REDIS_REST_URL;
-const RT = process.env.UPSTASH_REDIS_REST_TOKEN;
+const R = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+const RT = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const TG = process.env.TG_TOKEN;
 const CHAT = process.env.TG_CHAT;
 
